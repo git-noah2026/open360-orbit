@@ -12,8 +12,8 @@ export const firebaseConfig = {
 
 // Nutzerdaten: Supabase (akzeptiert die Firebase-Anmeldung über „Third-Party Auth“)
 export const supabaseConfig = {
-  url: "",
-  publishableKey: "",
+  url: "https://ellotxqcmifycogifqth.supabase.co",
+  publishableKey: "sb_publishable_sWGIXy2mZlC20dgadFXr2w_fAbwu-Zd",
 };
 
 // Größte Datei pro Upload. Im Supabase-Free-Tarif sind es 50 MB (Projekt-Einstellung „Upload file size limit“).
