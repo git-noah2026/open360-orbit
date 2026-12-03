@@ -7,7 +7,14 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const migrations = path.resolve(here, '../../supabase/migrations');
-const PROJECT = '__FIREBASE_PROJECT_ID__';
+// Firebase-Projekt-ID so, wie sie in der Profil-Migration steht (Platzhalter oder echte ID).
+const PROJECT = (() => {
+  for (const f of readdirSync(migrations).filter((f) => f.endsWith('.sql'))) {
+    const m = /firebase_project_id\(\)[\s\S]*?select '([^']+)'::text/.exec(readFileSync(path.join(migrations, f), 'utf8'));
+    if (m) return m[1];
+  }
+  throw new Error('firebase_project_id() nicht gefunden');
+})();
 
 export const claims = (uid) => (uid
   ? JSON.stringify({ iss: `https://securetoken.google.com/${PROJECT}`, aud: PROJECT, sub: uid })

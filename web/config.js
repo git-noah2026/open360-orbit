@@ -4,10 +4,10 @@
 
 // Konten: Firebase Authentication
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: "",
+  apiKey: "AIzaSyBIgKq_75U8rxHlmEXQqU27BmEQX6KPlyo",
+  authDomain: "open360-andrerer.firebaseapp.com",
+  projectId: "open360-andrerer",
+  appId: "1:716630219408:web:ae4ee2aa552b8000afd615",
 };
 
 // Nutzerdaten: Supabase (akzeptiert die Firebase-Anmeldung über „Third-Party Auth“)
