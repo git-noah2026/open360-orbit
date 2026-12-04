@@ -1,0 +1,9 @@
+// Cloudflare Worker (nur statische Dateien) für https://orbit-360.andrerer.org
+// Deploy: npx wrangler deploy   (aktualisiert sich NICHT bei git push)
+{
+  "name": "open360-orbit",
+  "compatibility_date": "2026-11-29",
+  "assets": { "directory": "./web" },
+  "routes": [{ "pattern": "orbit-360.andrerer.org", "custom_domain": true }],
+  "workers_dev": true
+}
