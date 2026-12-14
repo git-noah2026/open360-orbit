@@ -6,7 +6,7 @@ Orbit speichert Dateien und alles, was die anderen Open360-Apps (Scribe, Grid, S
 - **Daten:** Supabase. Metadaten und alle Regeln in Postgres (`supabase/migrations/20261203100000_orbit.sql`),
   Inhalte im Storage-Bucket `orbit`. Supabase prüft das Firebase-ID-Token selbst („Third-Party Auth“).
 - **Kein eigener Server.** `web/` ist eine statische Seite. Live unter https://orbit-360.andrerer.org
-  (Cloudflare Worker `open360-orbit`, Deploy mit `npx wrangler deploy` – **nicht** automatisch bei git push).
+  (Cloudflare Worker `open360-orbit`, deployt per Cloudflare Workers Builds automatisch bei jedem Push auf `main`).
 
 ```
 npm start      # Weboberfläche lokal auf http://localhost:4360
